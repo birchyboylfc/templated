@@ -1,0 +1,142 @@
+---
+title: React DatePicker Components
+description: A React date picker component that lets users select a date or date range from a calendar. Used for forms, filters, and scheduling with keyboard-friendly interaction.
+---
+
+import DatePickerDefaultPreview from "@/components/preview/date-picker/date-picker-default-preview";
+import DatePickerPreselectedPreview from "@/components/preview/date-picker/date-picker-preselected-preview";
+import RangeDatePickerPreview from "@/components/preview/date-picker/range-date-picker-preview";
+import { getFileContent } from "@/utils/get-file-content";
+import { Accordion, Accordions } from "fumadocs-ui/components/accordion";
+
+# DatePicker
+
+React DatePicker components are used to select a single date or a range of dates from a calendar. They are commonly used in forms, filters, booking flows, and scheduling features.
+
+This DatePicker component is built with React and styled using Tailwind CSS. It supports date selection with keyboard-friendly interaction.
+
+<ComponentPreview
+  codeSnippet={getFileContent(
+    "/src/components/preview/date-picker/date-picker-default-preview.tsx"
+  )}
+>
+  <DatePickerDefaultPreview />
+</ComponentPreview>
+
+## Installation
+
+The Date Picker relies on the `date-fns` library for date manipulation.
+
+<Accordions defaultValue="CLI">
+<Accordion title="CLI">
+Install the component using the Tailgrids CLI.
+
+```npm
+npx @tailgrids/cli add date-picker
+```
+
+</Accordion>
+
+<Accordion title="Manual">
+Install the required dependency:
+
+```npm
+npm i date-fns
+```
+
+Copy and paste the code into `single-date.tsx` (for `DatePicker`) and `range-date.tsx` (for `RangeDatePicker`) into your project.
+
+<CodeBlockCard
+  snippet={getFileContent("/src/registry/core/date-picker/single-date.tsx")}
+  lang="tsx"
+  fileName="date-picker/single-date.tsx"
+  showLineNumbers
+/>
+<CodeBlockCard
+  snippet={getFileContent("/src/registry/core/date-picker/range-date.tsx")}
+  lang="tsx"
+  fileName="date-picker/range-date.tsx"
+  showLineNumbers
+/>
+</Accordion>
+</Accordions>
+
+## Usage
+
+The following example demonstrates how to use the single DatePicker component.
+
+```tsx
+import { DatePicker } from "@/components/tailgrids/core/date-picker/single-date";
+import * as React from "react";
+
+export default function DatePickerUsage() {
+  const [selectedDate, setSelectedDate] = React.useState<Date | null>(null);
+
+  return (
+    <DatePicker
+      value={selectedDate}
+      onChange={setSelectedDate}
+      placeholder="Pick a date"
+    />
+  );
+}
+```
+
+Note: Both normal and range pickers use a **temporary selection state** (`tempSelected`, `tempStartDate`, `tempEndDate`) that is only committed to the main state (`value`, `startDate`, `endDate`) and triggers `onChange`/`onDateChange` when the **Apply** or **Ok** button is pressed. This allows users to cancel their selection without affecting the form's data.
+
+## Examples
+
+### Range Date Picker
+
+Use this picker to select a start and end date as a range. The range picker defaults to a two-month view.
+
+<ComponentPreview
+  codeSnippet={getFileContent(
+    "/src/components/preview/date-picker/range-date-picker-preview.tsx"
+  )}
+  noPaddingOnPreviewForMobile
+>
+  <RangeDatePickerPreview />
+</ComponentPreview>
+
+Note: The **RangeDatePicker** automatically handles the logic of ensuring the user-selected first date is the `tempStartDate` and the second date is the `tempEndDate`, even if they are selected in reverse order.
+
+### Preselected Date
+
+An example of a DatePicker with a default value.
+
+<ComponentPreview
+  codeSnippet={getFileContent(
+    "/src/components/preview/date-picker/date-picker-preselected-preview.tsx"
+  )}
+>
+  <DatePickerPreselectedPreview />
+</ComponentPreview>
+
+## API Reference
+
+### DatePicker
+
+Extends `HTMLDivElement` props.
+
+| Prop          | Type                   | Default         | Description                                            |
+| :------------ | :--------------------- | :-------------- | :----------------------------------------------------- |
+| `value`       | `Date \| null`         | `null`          | The currently selected date (controlled state).        |
+| `onChange`    | `(date: Date) => void` | -               | Callback function when a date is selected and applied. |
+| `placeholder` | `string`               | `'Select date'` | Placeholder text when no date is selected.             |
+| `className`   | `string`               | -               | Custom class for the main wrapper `div`.               |
+
+### RangeDatePicker
+
+| Prop               | Type                                                       | Default                           | Description                                                    |
+| :----------------- | :--------------------------------------------------------- | :-------------------------------- | :------------------------------------------------------------- |
+| `defaultStartDate` | `Date`                                                     | Date set to **August 25, 2028**   | The initial start date for the range.                          |
+| `defaultEndDate`   | `Date`                                                     | Date set to **September 9, 2028** | The initial end date for the range.                            |
+| `onDateChange`     | `(startDate: Date \| null, endDate: Date \| null) => void` | -                                 | Callback function triggered when the **Ok** button is clicked. |
+
+## Accessibility
+
+- All buttons and calendar controls are keyboard accessible
+- Month navigation buttons support keyboard interaction
+- Uses standard `<button>` elements for all interactive controls
+- Focus is managed to allow closing the calendar without mouse input

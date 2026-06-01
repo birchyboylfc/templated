@@ -1,0 +1,171 @@
+---
+title: React Input Components
+description: A React input component built with Tailwind CSS. Create text input fields for forms with labels, placeholders, validation states, and support for both controlled and uncontrolled usage.
+---
+
+import InputControlledPreview from "@/components/preview/input/input-controlled-preview";
+import InputCustomPreview from "@/components/preview/input/input-custom-preview";
+import InputPreview from "@/components/preview/input/input-preview";
+import InputStatesPreview from "@/components/preview/input/input-states-preview";
+import InputWithHintPreview from "@/components/preview/input/input-with-hint-preview";
+import InputWithLabelPreview from "@/components/preview/input/input-with-label-preview";
+import { Input } from "@/registry/core/input";
+import { getFileContent } from "@/utils/get-file-content";
+import { Accordion, Accordions } from "fumadocs-ui/components/accordion";
+
+# Input
+
+The React Input component lets users enter text in a form. It is used for fields like name, email, password, and other text inputs.
+
+It works like a standard input field and can be used with a label, placeholder, and validation messages. For example, users can type their email and see an error or success message based on the input.
+
+Built with React and styled using Tailwind CSS. It is designed to be used with the [Label component](https://tailgrids.com/docs/components/label) for accessibility and supports validation states, as well as controlled and uncontrolled inputs.
+
+<ComponentPreview
+  codeSnippet={getFileContent(
+    "/src/components/preview/input/input-preview.tsx"
+  )}
+>
+  <InputPreview />
+</ComponentPreview>
+
+## Installation
+
+<Accordions defaultValue="CLI">
+<Accordion title="CLI">
+Install the component using the Tailgrids CLI.
+```npm
+npx @tailgrids/cli add input
+```
+
+</Accordion>
+
+<Accordion title="Manual">
+Install the required dependencies:
+
+```npm
+npm i class-variance-authority
+```
+
+Copy and paste the following component code into your project.
+
+<CodeBlockCard
+  snippet={getFileContent("/src/registry/core/input.tsx")}
+  lang="tsx"
+  fileName="input.tsx"
+  showLineNumbers
+/>
+</Accordion>
+</Accordions>
+
+## Usage
+
+Import the component and pass the required props. Use the `Label` component to provide a label for the input.
+
+```tsx
+import { Input } from "@/components/tailgrids/core/input";
+import { Label } from "@/components/tailgrids/core/label";
+import { useId } from "react";
+
+export default function InputPreview() {
+  const id = useId();
+
+  return (
+    <div className="grid gap-2">
+      <Label htmlFor={id}>Email</Label>
+      <Input id={id} placeholder="Enter your email" />
+    </div>
+  );
+}
+```
+
+## Examples
+
+### With Label
+
+Use the `Label` component and link it to the input using the `id` and `htmlFor` props.
+
+<ComponentPreview
+  codeSnippet={getFileContent(
+    "/src/components/preview/input/input-with-label-preview.tsx"
+  )}
+>
+  <InputWithLabelPreview />
+</ComponentPreview>
+
+Note: Labels are non-selectable with `select-none` for better UX. Placeholder text uses muted color for better visual hierarchy.
+
+### With Hint
+
+Use a standard HTML element (like `p`) below the input to provide helper text.
+
+<ComponentPreview
+  codeSnippet={getFileContent(
+    "/src/components/preview/input/input-with-hint-preview.tsx"
+  )}
+>
+  <InputWithHintPreview />
+</ComponentPreview>
+
+Note: You can style the hint text based on the input state using status-specific text colors.
+
+### States
+
+Use visual states to show validation feedback, or disable the input.
+
+<ComponentPreview
+  codeSnippet={getFileContent(
+    "/src/components/preview/input/input-states-preview.tsx"
+  )}
+>
+  <InputStatesPreview />
+</ComponentPreview>
+
+Note: Focus ring color matches the state (primary for default, danger for error, success for success). Disabled inputs have reduced opacity and prevent pointer events.
+
+### Controlled
+
+Control the input value using React state.
+
+<ComponentPreview
+  codeSnippet={getFileContent(
+    "/src/components/preview/input/input-controlled-preview.tsx"
+  )}
+>
+  <InputControlledPreview />
+</ComponentPreview>
+
+### Custom Style
+
+Use `className` to override default styles.
+
+<ComponentPreview
+  codeSnippet={getFileContent(
+    "/src/components/preview/input/input-custom-preview.tsx"
+  )}
+>
+  <InputCustomPreview />
+</ComponentPreview>
+
+## API Reference
+
+### Input
+
+Extends `input` element props.
+
+| Prop          | Type                                | Default     | Description               |
+| ------------- | ----------------------------------- | ----------- | ------------------------- |
+| `state`       | `'default' \| 'error' \| 'success'` | `'default'` | Visual state of the input |
+| `className`   | `string`                            | -           | Additional CSS classes    |
+| `type`        | `string`                            | `'text'`    | HTML input type           |
+| `placeholder` | `string`                            | -           | Placeholder text          |
+| `disabled`    | `boolean`                           | `false`     | Disable input interaction |
+| `value`       | `string`                            | -           | Controlled value          |
+| `onChange`    | `(e: ChangeEvent) => void`          | -           | Change event handler      |
+
+## Accessibility
+
+- **Label association:** Connect a label to the input using `htmlFor` and `id`, so users know what the field is for.
+- **Keyboard support:** Users can type in the input, move between fields using `Tab`, and interact using standard keyboard controls.
+- **Focus visibility:** The input shows a clear focus style when selected, helping users see which field is active.
+- **Validation feedback:** Use helper text or messages to show errors or success states clearly.
